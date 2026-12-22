@@ -1,4 +1,7 @@
-/build/
+build/
+.vscode/
+.idea/
 *.o
 *.out
 *.exe
+*.gch

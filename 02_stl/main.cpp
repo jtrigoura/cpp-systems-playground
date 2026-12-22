@@ -2,7 +2,7 @@
 #include <vector>
 #include "MyVector.h"
 #include <string>
-#include <print>
+#include <iostream>
 
 using namespace std::string_literals;
 
@@ -10,8 +10,8 @@ int main(){
     lib::MyVector<std::vector<int>> vector;
     vector.add(std::vector<int>{});
     vector.add(std::vector<int>{});
-    std::print("Size:{}\n", vector.size());
+    std::cout << "Size: " << vector.size() << "\n";
     vector.erase(1);
-    std::print("Size:{}\n", vector.size());
+    std::cout << "Size: " << vector.size() << "\n";
     return 0;
 }

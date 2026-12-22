@@ -1,5 +1,4 @@
 #pragma once
-#include <stdexcept>
 #include <utility>
 
 namespace ptr {
@@ -19,16 +18,12 @@ namespace ptr {
         unique_ptr(): p_{nullptr} 
         {
         }
-        unique_ptr(T* pointer): p_{pointer}
+        explicit unique_ptr(T* pointer): p_{pointer}
         {
         }
 
-        unique_ptr(const unique_ptr& other){
-            throw std::logic_error("Can't copy a unique_ptr");
-        }
-        unique_ptr& operator=(const unique_ptr& other) {
-            throw std::logic_error("Can't copy a unique_ptr");
-        }
+        unique_ptr(const unique_ptr&) = delete;
+        unique_ptr& operator=(const unique_ptr&) = delete;
 
         unique_ptr(unique_ptr&& other) noexcept 
             : p_{other.release()}
@@ -38,7 +33,7 @@ namespace ptr {
 
         unique_ptr& operator=(unique_ptr&& other) noexcept
         {
-            if(other==*this)
+            if(this==&other)
                 return *this;
             this->reset(other.release());
             return *this;
@@ -70,7 +65,7 @@ namespace ptr {
 
         T& operator*() const {return *p_;}
         T* operator->() const {return p_;}
-        operator bool() const {return p_!=nullptr;}
+        explicit operator bool() const {return p_!=nullptr;}
 
     private:
         T* p_;

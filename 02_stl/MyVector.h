@@ -1,8 +1,7 @@
 #pragma once
 
-#include <iostream>
-#include <stdlib.h>
 #include <cstdint>
+#include <utility>
 
 namespace lib
 {
@@ -11,7 +10,7 @@ namespace lib
     {
 
     public:
-        void add(T&& node)
+        void add(T node)
         {
             if (size_ == capacity_)
                 resize_();
@@ -68,8 +67,8 @@ namespace lib
             capacity_= other.capacity_;
             return *this;
         }
-        MyVector& operator=(MyVector&& other){
-            if(this==&other)return;
+        MyVector& operator=(MyVector&& other) noexcept {
+            if(this==&other)return *this;
             delete[]dynamic_array_;
             dynamic_array_=other.dynamic_array_;
             size_= other.size_;
@@ -101,7 +100,6 @@ namespace lib
             }
             delete[] dynamic_array_;
             dynamic_array_= new_dynamic_array;
-            std::cout << "successfully resized \n";
         }
     };
 }
