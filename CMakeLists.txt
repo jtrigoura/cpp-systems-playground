@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(cpp_systems_playground LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -17,3 +17,10 @@ add_executable(unique_ptr_demo 02_stl/unique_pointer/main.cpp)
 enable_testing()
 add_executable(playground_tests tests/tests.cpp)
 add_test(NAME playground COMMAND playground_tests)
+
+find_package(Threads REQUIRED)
+foreach(name stl_tests concurrency_tests)
+    add_executable(${name} tests/${name}.cpp)
+    target_link_libraries(${name} PRIVATE Threads::Threads)
+    add_test(NAME ${name} COMMAND ${name})
+endforeach()

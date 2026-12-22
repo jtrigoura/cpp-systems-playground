@@ -5,16 +5,7 @@
 
 #include "../02_stl/MyVector.h"
 #include "../02_stl/unique_pointer/unique_pointer.hpp"
-
-static int failures = 0;
-
-#define CHECK(condition)                                                          \
-    do {                                                                          \
-        if (!(condition)) {                                                       \
-            std::cout << "FAILED line " << __LINE__ << ": " #condition "\n";      \
-            ++failures;                                                           \
-        }                                                                         \
-    } while (false)
+#include "check.hpp"
 
 static void test_vector() {
     lib::MyVector<std::string> v;
@@ -62,6 +53,5 @@ static void test_unique_ptr() {
 int main() {
     test_vector();
     test_unique_ptr();
-    std::cout << (failures == 0 ? "All tests passed\n" : "Some tests failed\n");
-    return failures == 0 ? 0 : 1;
+    return report();
 }
